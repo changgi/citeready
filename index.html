@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CiteReady — 인용될 준비가 되었나</title>
+<meta name="description" content="문서를 붙여넣으면 생성형 엔진이 인용할 준비가 되었는지 여덟 신호(직접 인용·수치·출처 식별자·문단 밀도·키워드 반복·질문형 구조·정의·저자)로 점검합니다. 문서는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/citeready/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CiteReady">
+<meta property="og:title" content="인용될 준비가 되었나">
+<meta property="og:description" content="생성형 엔진이 인용할 문서인지 여덟 신호로 점검합니다. 붙여넣은 문서는 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/citeready/">
+<meta property="og:image" content="https://changgi.github.io/citeready/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CiteReady 화면 — 인용 준비 점수와 여덟 신호">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CiteReady — 인용될 준비가 되었나">
+<meta name="twitter:description" content="직접 인용·수치·출처 식별자·반복까지, 인용 준비도를 브라우저 안에서 점검합니다.">
+<meta name="twitter:image" content="https://changgi.github.io/citeready/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #a13f26; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">문서 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="CiteReady 홈">
+      <span class="brand__mark" aria-hidden="true">CR</span>
+      <span class="brand__name"><b>CiteReady</b><span>인용 준비 점검</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">문서</a>
+      <a href="#scorecard">점수</a>
+      <a href="#signals">신호</a>
+      <a href="#fixes">고치기</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Citation readiness, measured</p>
+      <h1 id="hero-title">인용될 준비가 되었나</h1>
+      <p class="lede">생성형 엔진은 문단 단위로 답을 만들고, 인용할 수 있는 문장을 고릅니다. 이 도구는 문서에서 직접 인용·수치·출처 식별자·문단 밀도·키워드 반복·질문형 구조·정의·저자를 세어 인용 준비도를 보여 줍니다. 문서를 고쳐 쓰지는 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="load-weak" type="button">표본 점검하기</button>
+        <a class="btn ghost" href="#input">내 문서 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>신호</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+        <li><b>0</b><span>자동 수정</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 문서 점검 요약">
+      <div class="specimen__head">
+        <b>표본 · 기록 기술문</b>
+        <span>11문단 · 출처 4건</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__score">
+          <span class="grade">A+</span>
+          <span class="specimen__num">97.0</span>
+          <span class="specimen__unit">/ 100<br>인용 준비 완료</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호">
+          <li data-on="1"><i></i>인용</li>
+          <li data-on="1"><i></i>수치</li>
+          <li data-on="1"><i></i>출처</li>
+          <li data-on="1"><i></i>밀도</li>
+          <li data-on="1"><i></i>반복</li>
+          <li data-on="1"><i></i>구조</li>
+          <li data-on="1"><i></i>정의</li>
+          <li data-on="1"><i></i>저자</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>세어 본 것</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>직접 인용</td><td>3</td></tr>
+            <tr><td>출처 식별자</td><td>4</td></tr>
+            <tr><td>상위 반복어</td><td>「그대로」 1.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>수치 <b>34건</b></span><span>모호어 <b>0</b></span><span>단정 <b>1</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 입력</p>
+      <h2 id="input-title">문서를 그대로 붙여넣으세요</h2>
+      <p class="sec__lede">마크다운이면 됩니다. 머리글(#)은 구조로, 인용 부호와 출처 표기는 인용으로, 숫자와 단위는 수치로 읽습니다. 점검은 브라우저 안에서만 돌고 문서는 저장되지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>문서</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".md,.txt,.mdc,text/markdown,text/plain"><span>파일 선택</span></label>
+        <button class="btn small ghost" id="sample-weak" type="button">표본 — 인용 준비 미흡</button>
+        <button class="btn small ghost" id="sample-strong" type="button">표본 — 인용 준비 완료</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">점검하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">문서</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint">붙여넣은 문서는 어디로도 전송되지 않습니다. 점검 결과는 지금 이 화면에서만 계산됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 점수</p>
+      <h2 id="score-title">무엇이 인용을 막는가</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합에서 모호어와 근거 없는 단정을 뺀 값입니다. 점수와 별도로, 확인하지 못한 것을 항상 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>인용 준비도</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="signals-note">—</span></div>
+        <div class="axes" id="signal-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="signals" class="sec" aria-labelledby="signals-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 신호</p>
+      <h2 id="signals-title">여덟 신호와 그 근거</h2>
+      <p class="sec__lede">각 신호는 문서에서 센 값으로만 채점합니다. 무엇을 세었는지, 왜 그 점수인지, 다음에 무엇을 하면 되는지 함께 적습니다.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="grid" id="signal-table">
+        <thead><tr><th>신호</th><th>점수</th><th>근거</th><th>다음 할 일</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 고치기</p>
+      <h2 id="fixes-title">점수를 가장 많이 잃은 세 곳</h2>
+      <p class="sec__lede">문장을 대신 써 주지는 않습니다. 어디를 어떻게 고치면 되는지, 그 자리에 무엇이 있어야 하는지만 적습니다.</p>
+    </div>
+    <div class="fix-grid" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>고칠 순서</h3><span class="panel__note" id="fixes-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-fixes" type="button">점검 요약 복사</button>
+      </div>
+      <p class="hint" id="copy-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(문자 수·문단 수·문장 수·출처 수·규칙 판)을 함께 적습니다. 이 보고서는 문서의 진실성을 판정하지 않습니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 판정하고, 무엇은 하지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>센 것만 셈</h3>
+        <p>수치·인용·식별자는 문서에 실제로 있는 것만 셉니다. 없는 출처를 만들지 않고, 있어 보이게 다듬지도 않습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>진실은 판정하지 않음</h3>
+        <p>인용 준비도는 가시성의 문제입니다. 수치가 맞는지, 인용이 원문과 같은지는 이 도구가 알 수 없습니다. 그 확인은 사람의 몫입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>반복은 감점</h3>
+        <p>같은 단어를 반복하면 검색 노출은 늘어도 생성형 인용에는 불리합니다. 반복은 점수를 깎는 축으로 두었습니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>기준은 생성형 엔진 최적화(GEO) 연구의 상위 기법 — 직접 인용·통계·출처 명시·문장 다듬기 — 를 판정 축으로 옮긴 것입니다. Aggarwal 외(2024)의 GEO 연구를 참고했으며, 이 도구는 그 연구의 재현이 아니라 실무 점검표입니다. 붙여넣은 문서는 전송되지 않고 저장되지도 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>CiteReady</strong>
+        <p>문서가 생성형 엔진에 인용될 준비가 되었는지 여덟 신호로 점검하는 정적 페이지입니다. 문서를 고쳐 쓰거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/citeready">GitHub 저장소</a>
+        <a href="https://github.com/changgi/citeready/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/citeready/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 문서를 점검합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

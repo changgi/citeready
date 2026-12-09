@@ -1,0 +1,17 @@
+{
+  "name": "citeready",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "문서의 인용 준비도 점검 — 직접 인용·수치·출처 식별자·문단 밀도·반복 (정적 페이지, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "test:watch": "vitest",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}
