@@ -664,7 +664,7 @@ td.todo { font-size: 14.5px; color: var(--ink-2); }
 
 
 /* ── 고칠 카드 ──────────────────────────────────────────── */
-.fix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
 .fixcard { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; min-width: 0; }
 .fixcard__rank { font: 700 11.5px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--signal); }
 .fixcard h3 { margin: 6px 0 8px; font: 700 18px/1.35 var(--serif); }

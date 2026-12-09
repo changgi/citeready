@@ -275,7 +275,7 @@ export function analyze(text, opts = {}) {
   if (!ids.length) add("ids_none", "high");
   else if (ids.length < 3) add("ids_few", "med", { count: ids.length });
   if (longParas.length) add("paragraph_long", "med", { count: longParas.length, first: longParas[0].text.slice(0, 60), line: longParas[0].startLine });
-  if (repetitionScore <= 5 && topTerm[0]) add("keyword_repeat", repetitionScore <= 2 ? "high" : "med", { term: topTerm[0], share: round1(termShare * 1000) / 10, paragraphs: Math.round(paragraphTermShare * 100) });
+  if (repetitionScore <= 5 && topTerm[0]) add("keyword_repeat", repetitionScore <= 2 ? "high" : "med", { term: topTerm[0], share: Number((termShare * 100).toFixed(2)), paragraphs: Math.round(paragraphTermShare * 100) });
   if (!qHeads) add("structure_flat", "low", { headings: heads.length });
   if (scopeScore <= 3) add("scope_missing", "low");
   if (attributionScore < 6) add("attribution_missing", "med", { author: hasAuthor, org: hasOrg, date: hasDate });
@@ -305,7 +305,7 @@ export function analyze(text, opts = {}) {
     questionHeadings: qHeads,
     topTerm: topTerm[0],
     topTermCount: topTerm[1] || 0,
-    topTermShare: round1(termShare * 1000) / 10,
+    topTermShare: Number((termShare * 100).toFixed(2)),
     paragraphTermShare: Math.round(paragraphTermShare * 100),
     longParagraphs: longParas.length,
     claimRatio: Math.round(claimRatio * 100),
