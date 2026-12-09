@@ -105,7 +105,7 @@
 "점검하기": "Check",
 "점수": "Score",
 "점수는 여덟 신호의 합에서 모호어와 근거 없는 단정을 뺀 값입니다. 점수와 별도로, 확인하지 못한 것을 항상 함께 적습니다.": "The score is the sum of eight signals minus vague wording and unsupported assertions. Separately from the score, whatever could not be verified is always stated.",
-"점수를 가장 많이 잃은 세 곳": "The three places that cost the most",
+"점수를 가장 많이 잃은 곳": "Where the score is lost",
 "정의": "Definition",
 "주요 섹션": "Main sections",
 "직접 인용": "Direct quotation",
